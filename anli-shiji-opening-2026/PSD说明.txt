@@ -1,0 +1,133 @@
+安理食集开业公众号文章 · 可编辑 PSD 说明（对齐版）
+========================================
+
+文件
+----
+- 本版 PSD：/workspace/anli-shiji-opening-2026/安理食集开业公众号文章-对齐.psd
+  画布 1080 × 14697 px，RGB 8 位，72 dpi，14,914,596 字节（约 14.22 MiB）。
+  图层使用 ZIP 压缩；未写入整页合成图（Photoshop 打开时按图层重合成），
+  以便控制在 25 MB 附件限制以内。可编辑 Type 与全部像素图层是完整的。
+- 对照预览：排版预览-安理食集开业公众号文章-v2.jpg
+- 配套字体：psd-fonts/（打开 PSD 前请先安装，否则位置和字重会对不上）
+
+打开前请先安装字体
+------------------
+将 psd-fonts/ 中的 5 个字体文件安装到系统，再在 Photoshop 中打开 PSD。
+未安装时，文字图层仍保留可编辑 Type 数据，但 Photoshop 会用替换字体重排，
+文字会和照片错开。
+
+  文件                              PostScript 名                 用途
+  PlayfairDisplay-SemiBold.ttf      PlayfairDisplay-SemiBold     封面 DINE IN
+  NotoSerifCJKsc-Bold.otf           NotoSerifCJKsc-Bold          封面「开业出单」
+  NotoSansCJKsc-Regular.otf         NotoSansCJKsc-Regular        正文、导语、副标题、落款
+  NotoSansCJKsc-Bold.otf            NotoSansCJKsc-Bold           小节标题、Part 标题条、结尾短句、收束框
+  LiberationSans-Bold.ttf           LiberationSans-Bold          Part.01–04 标签
+
+说明：渲染时 Noto CJK 用的是系统 TTC 的简体索引 2（Noto Sans/Serif CJK SC）。
+psd-fonts 里已抽出对应的简体单字体，安装后 PostScript 名与图层一致。
+Playfair Display 在预览里用可变字体 650 字重，这里打包为静态 SemiBold。
+字体许可均为 SIL OFL / 开源授权，详见同目录 LICENSE-* 文件。
+
+本版写入方式（相对此前轻量/完整版的修正）
+------------------------------------------
+此前那份 PSD 在写入时裁掉了文字层透明边（trimImageData），且 typetool 的
+包围盒 / LTRB 为 0。预览像素是对齐的，但 Photoshop 会按 typetool 数据重绘
+Type，文字就会和照片错开。本版做了这些修正：
+
+- 关闭 trimImageData，不再裁切图层透明边，避免图层坐标和 typetool transform
+  不同步。
+- 每个 Type 层写入点文本，transform 为文档坐标 [1,0,0,1, origin_x, baseline]
+  （Part 标签为 -8° 旋转矩阵）。
+- 描述符 bounds / boundingBox 为相对 origin 的局部坐标（单位 Points）。
+- TypeToolObjectSetting 末尾为 4 个 big-endian double（32 字节）的文档坐标
+  包围盒，符合 Adobe typetool 规范。不要改写成 16 字节的 float32 或 int32。
+- 封面「DINE IN」图层不透明度为 210/255（约 82%）。ag-psd 使用 0–1 写入，
+  若误传 210 会被截成 100%。
+- 文案：Part.01「欢乐入魂」已改为宣传视频店招上的「麻辣入魂」。
+  「只用当季东北鲜米」仍按原预览保留，所用米悦海报上未见这句，未再改写。
+
+图层结构（图层面板自上而下，与阅读顺序一致）
+------------------------------------------
+  封面
+    Type：DINE IN、开业出单、安理食集 · 校园食堂
+    双线、装饰、光晕、封面渐变、照片-封面大厅
+  取餐单
+    照片-取餐单、白边、阴影
+  开篇导语
+    6 条居中短句（各一行一个 Type 图层）
+  先逛一圈
+    小节标题 / 副标题 / 正文，圆点与金线，照片-霸碗
+  档口先到齐
+    小节标题 / 副标题 / 正文
+  Part.01 热辣和小炒
+  Part.02 面、粉、米线
+  Part.03 汤和锅
+  Part.04 想吃得饱一点
+    每组含：倾斜的 Part 标签（Type + 杏色底）、橙色标题条 + 白色标题、
+    说明文字（按行拆开的 Type）、照片、白边、阴影
+  过渡与饮品烘焙
+    两段正文（按行拆开的 Type）
+  结尾短句
+    四句居中短句 + 装饰
+  坐下之后
+    小节标题、正文、大厅座椅（全出血）、蛋糕柜 / 布提糖水 / 瑞幸 /
+    柠季 / 邻几 / 吐司墙 / 烘焙架 照片及白边阴影
+  收束框
+    拱形描边、两行 Type
+  落款
+    京江后勤集团
+  背景
+    奶油色 #FCF6F0 整页底
+
+同一组内，文字在上，装饰和光晕在中，照片、白边、阴影在下。
+
+哪些文字是可编辑的 Type 图层
+----------------------------
+全部标题、导语、正文、Part 名称、标题条、收束框和落款都是 Photoshop Type 图层
+（共 49 层）。可直接改字。字距按 Photoshop Tracking（千分之一 em）写入，
+与预览里的字距对应，例如正文 27px、字距约 2px → tracking 74。
+
+封面 DINE IN 图层不透明度为 210/255，与半透明奶油色一致。
+Part.01–04 标签是带 -8° 旋转的 Type 图层。
+
+长段落按预览里的换行拆成多行 Type，改字后如行长变化，需手动调整换行或位置。
+图层预览像素按预览稿的 Pillow 排版生成；在 Photoshop 里改字后会由 PS 文字引擎
+重新栅格化，CJK 字距和基线可能和预览有细微差别（质检里约 1px），一般只需稍加微调。
+
+照片如何替换
+------------
+每张图都是独立的像素图层（名称以「照片-」开头），没有压进背景。
+白边和阴影是分开的图层。替换时：把新图放到对应「照片-」图层上，按现有画幅
+缩放裁切即可。这些不是智能对象，不能双击进入替换源文件。
+
+装饰类图层
+----------
+封面渐变/暗角、装饰纹样、光晕、金色细线、杏色圆点、橙色标题条、
+杏色 Part 标签底、拱形描边、投影，都是单独的形状或像素图层，没有烧进照片。
+
+文字样式速查
+------------
+- 封面英文：PlayfairDisplay-SemiBold 120px，居中，tracking 67，#FCF6F0，透明度 210
+- 封面中文：NotoSerifCJKsc-Bold 58px，居中，tracking 172，#632B03
+- 双线副标题：NotoSansCJKsc-Regular 24px，居中，tracking 208，#241407
+- 开篇导语：NotoSansCJKsc-Regular 25px，居中，tracking 120，#632B03
+- 小节标题：NotoSansCJKsc-Bold 32px，左齐，tracking 94，#804008
+- 小节副标题：NotoSansCJKsc-Bold 28px，左齐，tracking 71，#C76F28
+- 正文：NotoSansCJKsc-Regular 27px，左齐，tracking 74，#333333
+- Part 说明：同上，颜色 #604949
+- Part 标题条：NotoSansCJKsc-Bold 34px，居中，tracking 118，白色
+- Part 标签：LiberationSans-Bold 26px，白色，旋转 -8°
+- 结尾短句：NotoSansCJKsc-Bold 30px，居中，tracking 167，#804008
+- 收束框：NotoSansCJKsc-Bold 30px，居中，tracking 133，#262626
+- 落款：NotoSansCJKsc-Regular 24px，居中，tracking 250，#804008
+
+使用限制
+--------
+- 照片是普通像素图层，不是智能对象。
+- 正文按行拆分，不是一个可自动重排的段落文本框。
+- 打开前必须先安装配套字体。第一次打开时，Photoshop 可能按文本引擎重绘文字，
+  与预览像素会有细微抗锯齿差别，这是正常的。
+- 本文件没有嵌入整页合成预览；部分软件打开时可能先显示空白或黑底，
+  在 Photoshop 中会按图层正常重合成。
+- 不要把 psd-tools 等脚本的默认合成结果当成 Photoshop 效果：图层面板里
+  「背景」在最底层是正确的，Photoshop 会按这个顺序显示。
